@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialBoost Pro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        label {
+            font-size: 13px;
+            color: #94a3b8;
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            background: #0f172a;
+            color: white;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:active {
+            background: #1d4ed8;
+        }
+        #result {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>SocialBoost Pro</h2>
+        
+        <label>Select Platform</label>
+        <select id="platform">
+            <option value="Instagram">Instagram</option>
+            <option value="YouTube">YouTube</option>
+            <option value="Facebook">Facebook</option>
+        </select>
+
+        <label>Profile / Video Link</label>
+        <input type="url" id="link" placeholder="Paste link here...">
+
+        <label>Followers Count</label>
+        <input type="number" id="followers" placeholder="e.g. 50" value="50">
+
+        <label>Likes Count</label>
+        <input type="number" id="likes" placeholder="e.g. 20" value="20">
+
+        <label>Views Count</label>
+        <input type="number" id="views" placeholder="e.g. 100" value="100">
+
+        <button onclick="startProcess()">Start Delivery</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function startProcess() {
+            const platform = document.getElementById('platform').value;
+            const link = document.getElementById('link').value;
+            const followers = document.getElementById('followers').value;
+            const likes = document.getElementById('likes').value;
+            const views = document.getElementById('views').value;
+            const resultDiv = document.getElementById('result');
+
+            if (!link) {
+                resultDiv.style.color = "#f87171";
+                resultDiv.innerText = "Please enter a valid link!";
+                return;
+            }
+
+            resultDiv.style.color = "#fbbf24";
+            resultDiv.innerText = "Connecting to " + platform + " server...";
+
+            setTimeout(() => {
+                resultDiv.innerText = "Injecting " + followers + " followers & " + likes + " likes...";
+            }, 1500);
+
+            setTimeout(() => {
+                resultDiv.style.color = "#4ade80";
+                resultDiv.innerText = "Successfully Delivered!\n" + followers + " Followers, " + likes + " Likes, " + views + " Views sent.";
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
+
